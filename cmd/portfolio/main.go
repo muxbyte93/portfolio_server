@@ -63,7 +63,7 @@ func main() {
 	defer cancel()
 
 	// Подключитесь к MongoDB
-	client, err := mongo.Connect(ctx, options.Client().ApplyURI("mongodb://root:example@mongo:27017"))
+	client, err := mongo.Connect(ctx, options.Client().ApplyURI("mongodb://root:example@localhost:27017"))
 	if err != nil {
 		log.Println("Ошибка подключения к MongoDB:", err)
 		return
