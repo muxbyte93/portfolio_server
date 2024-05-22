@@ -29,12 +29,6 @@ services:
           - backend
     depends_on:
       - mongo
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080"]
-      interval: 10s
-      timeout: 5s
-      retries: 3
-
   nginx:
     build:
       context: ./

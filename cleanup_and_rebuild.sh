@@ -13,6 +13,9 @@ echo "Удаление неиспользуемых сетей..."
 docker network prune -f
 echo "Удаление всех образов..."
 docker rmi -f $(docker images -q)
+docker system prune --volumes
+docker image prune -a
+docker builder prune
 
 # Удаление директории data
 echo "Удаление директории data..."
