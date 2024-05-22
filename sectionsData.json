@@ -100,7 +100,8 @@
           },
           "hrefs": [
             "https://github.com/wurt83ow/gophkeeper-client",
-            "https://github.com/wurt83ow/gophkeeper-server"
+            "https://github.com/wurt83ow/gophkeeper-server",
+            "https://github.com/wurt83ow/gophkeeper-client/releases/tag/v1.3.4"
           ]
         },
         {
@@ -139,7 +140,8 @@
           },
           "hrefs": [
             "https://github.com/wurt83ow/portfolio_server",
-            "https://github.com/wurt83ow/portfolio_client"
+            "https://github.com/wurt83ow/portfolio_client",
+            "https://hub.docker.com/repositories/wurt83ow"
           ]
         }
       ]
@@ -170,7 +172,7 @@
             "ru": "linkedIn",
             "en": "linkedIn"
           },
-          "hrefs": ["https://github.com/"]
+          "hrefs": ["https://www.linkedin.com/in/andrei-t-44a1b130b"]
         },
         {
           "id": 2,
