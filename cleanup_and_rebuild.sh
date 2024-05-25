@@ -7,14 +7,16 @@ docker compose down --volumes
 # Удаление текущих контейнеров и их данных
 echo "Удаление текущих контейнеров..."
 docker container prune -f
+echo "Удаление всех образов..."
+docker image prune -a
 echo "Удаление всех томов..."
 docker volume prune -f
 echo "Удаление неиспользуемых сетей..."
 docker network prune -f
-echo "Удаление всех образов..."
+
 docker rmi -f $(docker images -q)
-docker system prune --volumes
-docker image prune -a
+docker system prune -a -f --volumes
+
 docker builder prune
 
 # Удаление директории data

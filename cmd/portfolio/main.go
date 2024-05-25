@@ -132,10 +132,8 @@ func main() {
 	})
 
 	// Добавьте поддержку CORS
-	corsOrigins := handlers.AllowedOrigins([]string{"http://localhost:8080", "http://localhost:3000",
-		"http://backend:8082", "http://127.0.0.1:8082", "http://localhost:8082", "http://51.250.122.145:8082",
-		"http://51.250.122.145:8080", "http://localhost:80", "http://51.250.122.145:80", "http://localhost"})
-	handler := http.DefaultServeMux // ваш обработчик запросов
+	corsOrigins := handlers.AllowedOrigins([]string{"http://localhost:3000", "http://51.250.122.210"})
+	handler := http.DefaultServeMux
 	corsHandler := handlers.CORS(corsOrigins)(handler)
 
 	log.Fatal(http.ListenAndServe(":8080", corsHandler))
