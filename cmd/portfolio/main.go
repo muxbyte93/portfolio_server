@@ -15,6 +15,16 @@ import (
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
+// Конфигурационные параметры
+var (
+	mongoURI       = "mongodb://root:example@mongo:27017"
+	databaseName   = "test"
+	collectionName = "sections"
+	configFile     = "./sectionsData.json"
+	serverPort     = ":8080"
+	allowedOrigins = []string{"http://localhost:3000", "http://51.250.122.210"}
+)
+
 type Item struct {
 	ID  int    `json:"id" bson:"id"`
 	Src string `json:"src" bson:"src"`
@@ -63,17 +73,17 @@ func main() {
 	defer cancel()
 
 	// Подключитесь к MongoDB
-	client, err := mongo.Connect(ctx, options.Client().ApplyURI("mongodb://root:example@mongo:27017"))
+	client, err := mongo.Connect(ctx, options.Client().ApplyURI(mongoURI))
 	if err != nil {
 		log.Println("Ошибка подключения к MongoDB:", err)
 		return
 	}
 
 	// Получите коллекцию
-	collection := client.Database("test").Collection("sections")
+	collection := client.Database(databaseName).Collection(collectionName)
 
 	// Загрузите данные из файла sectionsData.json
-	data, err := os.ReadFile("./sectionsData.json")
+	data, err := os.ReadFile(configFile)
 	if err != nil {
 		log.Println("Ошибка чтения файла sectionsData.json:", err)
 		return
@@ -132,9 +142,9 @@ func main() {
 	})
 
 	// Добавьте поддержку CORS
-	corsOrigins := handlers.AllowedOrigins([]string{"http://localhost:3000", "http://51.250.122.210"})
+	corsOrigins := handlers.AllowedOrigins(allowedOrigins)
 	handler := http.DefaultServeMux
 	corsHandler := handlers.CORS(corsOrigins)(handler)
 
-	log.Fatal(http.ListenAndServe(":8080", corsHandler))
+	log.Fatal(http.ListenAndServe(serverPort, corsHandler))
 }
