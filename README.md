@@ -1,3 +1,37 @@
+# Portfolio — server
+
+[![Portfolio CI](https://github.com/muxbyte93/portfolio_server/actions/workflows/portfolio-ci.yml/badge.svg?branch=main)](https://github.com/muxbyte93/portfolio_server/actions/workflows/portfolio-ci.yml)
+
+Go backend for an earlier portfolio, with MongoDB and reverse-proxy/container configuration.
+
+**Stack:** Go · MongoDB · Docker · Nginx
+
+[Portfolio](https://github.com/muxbyte93/muxbyte93) · [CI checks](https://github.com/muxbyte93/portfolio_server/actions/workflows/portfolio-ci.yml)
+
+## Architecture
+
+~~~mermaid
+flowchart LR
+    Browser --> Nginx --> Go[Go server] --> DB[(MongoDB)]
+~~~
+
+## Build and verification
+
+The separate Portfolio CI workflow uses GitHub-hosted runners, read-only repository permissions and no deployment credentials.
+
+~~~sh
+go build ./...
+~~~
+
+## Scope and known limitations
+
+Compile check only; no unit-test files. Live MongoDB, container deployment and older Pages settings are not changed. [Client](https://github.com/muxbyte93/portfolio_client).
+
+## Original project notes
+
+<details>
+<summary>Detailed reference documentation (preserved)</summary>
+
 
 # Portfolio Server
 
@@ -94,3 +128,5 @@ This project uses the following tools and libraries:
 - [Golang](https://golang.org/)
 - [Docker](https://www.docker.com/)
 - [Nginx](https://www.nginx.com/)
+
+</details>
